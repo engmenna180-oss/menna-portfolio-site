@@ -1,0 +1,132 @@
+/* Custom additions for Menna's portfolio */
+.hero .hero-roles{font-weight:500;color:var(--accent-color);margin-bottom:12px}
+.portfolio-placeholder{display:flex;align-items:center;justify-content:center;min-height:240px;background:linear-gradient(135deg,var(--accent-color),color-mix(in srgb,var(--accent-color),#000 35%))}
+.portfolio-placeholder>i{font-size:5rem;color:#fff;opacity:.9}
+.portfolio-content .project-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.portfolio-content .tag{font-size:.78rem;padding:3px 10px;border-radius:50px;background:color-mix(in srgb,var(--accent-color),transparent 88%);color:var(--accent-color)}
+.contact-info a{color:inherit}
+
+.portfolio-image{position:relative;overflow:hidden}
+.portfolio-image img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.portfolio-image img.contain-img{object-fit:contain;background:#14171c}
+.portfolio-image .play-badge{position:absolute;left:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--accent-color);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;pointer-events:none}
+.portfolio-placeholder{aspect-ratio:16/9}
+
+/* ===================== Animations & hero (Dec 2026) ===================== */
+.hero{overflow-x:clip}
+.hero .hero-roles{min-height:1.7em}
+.hero .hero-roles .typed-cursor{display:none}
+.hero .hero-roles.is-typing .typed-cursor{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.15em;background:var(--accent-color);animation:blink 1s steps(1) infinite}
+
+/* stage with cutout photo + animated circles */
+.hero .hero-image{padding:0}
+.hero .hero-stage{position:relative;width:min(100%,480px);aspect-ratio:480/580;margin:0 auto}
+.hero .hero-stage .orb{position:absolute;left:50%;top:56%;width:72%;aspect-ratio:1;border-radius:50%;z-index:1;
+  translate:calc(-50% + var(--mx,0) * 16px) calc(-50% + var(--my,0) * 16px);transition:translate .35s ease-out;
+  background:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--accent-color),#fff 25%),var(--accent-color) 45%,color-mix(in srgb,var(--accent-color),var(--heading-color) 55%) 100%);
+  box-shadow:0 0 90px color-mix(in srgb,var(--accent-color),transparent 62%);animation:orbBreath 5s ease-in-out infinite}
+.hero .hero-stage .ring{position:absolute;left:50%;top:56%;border-radius:50%;z-index:2;aspect-ratio:1;
+  border:1.5px dashed color-mix(in srgb,var(--accent-color),transparent 40%);
+  translate:calc(-50% + var(--mx,0) * var(--k,-10) * 1px) calc(-50% + var(--my,0) * var(--k,-10) * 1px);transition:translate .35s ease-out;
+  animation:spin 26s linear infinite}
+.hero .hero-stage .ring-1{width:90%;--k:-10}
+.hero .hero-stage .ring-2{width:106%;--k:-22;border-style:solid;border-color:color-mix(in srgb,var(--heading-color),transparent 85%);animation-duration:40s;animation-direction:reverse}
+.hero .hero-stage .ring-3{width:56%;--k:8;border-color:color-mix(in srgb,#fff,transparent 35%);animation-duration:16s}
+.hero .hero-stage .ring .dot{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--accent-color);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent-color),transparent 80%)}
+.hero .hero-stage .ring-2 .dot{background:var(--heading-color);box-shadow:0 0 0 6px color-mix(in srgb,var(--heading-color),transparent 85%)}
+.hero .hero-stage .ring-3 .dot{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3);width:10px;height:10px;margin-left:-5px;top:-5px}
+.hero .hero-image .shape-1{width:34%;aspect-ratio:1;height:auto;top:-2%;right:-4%;animation:morphShape 9s linear infinite,floatY 7s ease-in-out infinite}
+.hero .hero-image .shape-2{width:24%;aspect-ratio:1;height:auto;bottom:6%;left:-4%;animation:morphShape 12s linear infinite reverse,floatY 8s ease-in-out -3s infinite}
+.hero .hero-stage .bubble{position:absolute;border-radius:50%;z-index:2;background:color-mix(in srgb,var(--accent-color),transparent 35%);animation:floatY 6s ease-in-out infinite}
+.hero .hero-stage .b1{width:16px;height:16px;left:5%;top:24%;animation-delay:-1s}
+.hero .hero-stage .b2{width:10px;height:10px;right:8%;top:16%;background:color-mix(in srgb,var(--heading-color),transparent 40%);animation-delay:-3s;animation-duration:7s}
+.hero .hero-stage .b3{width:22px;height:22px;right:1%;top:66%;animation-delay:-2s;animation-duration:8s}
+.hero .hero-stage .b4{width:12px;height:12px;left:1%;top:72%;background:color-mix(in srgb,var(--heading-color),transparent 40%);animation-delay:-4s}
+.hero .hero-stage .b5{width:8px;height:8px;left:32%;top:4%;animation-delay:-5s;animation-duration:5s}
+.hero .hero-stage .hero-figure{position:absolute;inset:2% 0 0 0;z-index:3;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;
+  translate:calc(var(--mx,0) * 8px) calc(var(--my,0) * 6px);transition:translate .35s ease-out}
+.hero .hero-stage .hero-photo{position:static;height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:0;margin:0;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);
+  filter:drop-shadow(0 16px 24px rgba(15,41,67,.25));animation:heroFloat 6s ease-in-out infinite}
+.hero .hero-stage .chip{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:50px;font-weight:600;font-size:.85rem;color:var(--heading-color);
+  background:color-mix(in srgb,var(--surface-color),transparent 10%);backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(15,41,67,.18);animation:floatY 5s ease-in-out infinite}
+.hero .hero-stage .chip i{color:var(--accent-color);font-size:1.05rem}
+.hero .hero-stage .chip-1{left:-1%;top:30%;animation-delay:-.5s}
+.hero .hero-stage .chip-2{right:-2%;top:48%;animation-delay:-2s;animation-duration:6s}
+.hero .hero-stage .chip-3{left:3%;bottom:13%;animation-delay:-3.5s;animation-duration:5.5s}
+@media (max-width:575px){
+  .hero .hero-stage .chip{font-size:.75rem;padding:6px 10px}
+  .hero .hero-stage .chip-1{left:0}.hero .hero-stage .chip-2{right:0}
+}
+
+/* scroll progress bar */
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:10000;transform:scaleX(0);transform-origin:left;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent-color),color-mix(in srgb,var(--accent-color),var(--heading-color) 45%))}
+
+/* section title squiggle draws itself */
+.js .section-title .title-shape svg path{stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.5s ease .2s}
+.js .section-title.is-drawn .title-shape svg path{stroke-dashoffset:0}
+
+/* skill bars: shimmer + lifted boxes */
+.skills .skill-box{transition:transform .3s ease,box-shadow .3s ease}
+.skills .skill-box:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.skills .skill-box .progress .progress-bar{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:220% 100%;animation:shimmer 2.4s linear infinite}
+
+/* timeline dots pulse */
+.resume .resume-wrapper .timeline .timeline-item .timeline-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent-color);animation:dotPulse 2.6s ease-out infinite}
+
+/* project cards: entrance + image zoom */
+.js .portfolio-card:not(.in-view){opacity:0}
+.portfolio-card.in-view{animation:cardIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+.portfolio-card .portfolio-image img{transition:transform .6s ease}
+.portfolio-card:hover .portfolio-image img{transform:scale(1.06)}
+
+/* services: icon pop + top accent sweep */
+.services .service-item{position:relative;overflow:hidden}
+.services .service-item::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--accent-color);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.services .service-item:hover::before{transform:scaleX(1)}
+.services .service-item:hover i{animation:iconPop .7s ease}
+
+/* button shine */
+.btn.btn-primary{position:relative;overflow:hidden}
+.btn.btn-primary::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn.btn-primary:hover::after{left:130%}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floatY{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes orbBreath{0%,100%{scale:1}50%{scale:1.05}}
+@keyframes blink{50%{opacity:0}}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-100% 0}}
+@keyframes dotPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(3);opacity:0}}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes iconPop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.25) rotate(-8deg)}70%{transform:scale(.95) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .orb,.hero .ring,.hero .bubble,.hero .chip,.hero .shape-1,.hero .shape-2,.hero .hero-photo,
+  .skills .progress-bar,.timeline-dot::after,.portfolio-card.in-view,.services .service-item:hover i{animation:none!important}
+  .js .portfolio-card:not(.in-view){opacity:1}
+  .js .section-title .title-shape svg path{stroke-dashoffset:0;transition:none}
+  .hero .hero-stage .orb,.hero .hero-stage .ring,.hero .hero-stage .hero-figure{transition:none}
+}
+.skills .skill-box{height:100%}
+
+/* ===================== Phone fixes (Dec 2026) ===================== */
+/* Keep the site name on one line so the sticky header stays a single row on phones */
+@media (max-width: 575px){
+  .header .logo h1{font-size:17px;white-space:nowrap}
+  .header .header-social-links{padding-right:0;white-space:nowrap;flex-shrink:0;display:flex;align-items:center}
+  .header .header-social-links a{padding-left:4px}
+  .header .logo{flex-shrink:0}
+}
+@media (max-width: 380px){
+  .header .logo h1{font-size:15px}
+  .header .header-social-links a{font-size:14px;padding-left:3px}
+}
+/* Touch screens have no hover: keep each project's view and GitHub links reachable */
+@media (hover: none){
+  .portfolio .portfolio-card .portfolio-overlay{opacity:1;visibility:visible;
+    background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%)}
+  .portfolio .portfolio-card .portfolio-overlay .portfolio-actions{transform:none}
+  .portfolio .portfolio-card:hover{transform:none}
+}
